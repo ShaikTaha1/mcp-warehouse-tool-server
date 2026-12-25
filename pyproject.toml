@@ -1,0 +1,9 @@
+[project]
+name = "mcp-warehouse-tool-server"
+version = "0.1.0"
+description = "Minimal zero-dependency MCP JSON-RPC 2.0 stdio server exposing guarded read-only SQL warehouse tools for AI agents."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+mcp-warehouse = "mcp_warehouse.server:main"
