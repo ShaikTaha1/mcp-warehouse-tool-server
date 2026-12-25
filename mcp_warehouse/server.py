@@ -7,7 +7,7 @@ import json
 import re
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -110,7 +110,7 @@ class WarehouseMCPServer:
             return
         self.audit_log.parent.mkdir(parents=True, exist_ok=True)
         entry = {
-            "ts": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "ts": datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z"),
             "tool": tool,
             "args": args,
             "status": status,
@@ -125,7 +125,7 @@ class WarehouseMCPServer:
                 rows = conn.execute(
                     "SELECT name, type FROM sqlite_master WHERE type IN ('table','view') AND name NOT LIKE 'sqlite_%' ORDER BY name"
                 ).fetchall()
-                payload = {"tables": [{"name": r[0], "type": r[1]} for r in rows]}
+                payload: dict[str, Any] = {"tables": [{"name": r[0], "type": r[1]} for r in rows]}
             elif name == "describe_table":
                 table = str(args.get("table", ""))
                 if not _IDENT_RE.fullmatch(table):
@@ -153,7 +153,7 @@ class WarehouseMCPServer:
                 raise ValueError(f"Unknown tool: {name}")
             self._audit(name, args, "OK")
             return {"content": [{"type": "text", "text": json.dumps(payload)}], "isError": False}
-        except Exception as exc:
+        except (ValueError, sqlite3.Error) as exc:
             self._audit(name, args, f"ERROR:{exc}")
             return {"content": [{"type": "text", "text": str(exc)}], "isError": True}
         finally:
