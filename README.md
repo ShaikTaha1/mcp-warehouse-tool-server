@@ -1,5 +1,8 @@
 # MCP Warehouse Tool Server
 
+<p align="center"><img src="./assets/mcp-security.svg" alt="MCP Warehouse Tool Server — Defense-in-Depth Flow" width="100%" /></p>
+
+
 [![CI](https://github.com/ShaikTaha1/mcp-warehouse-tool-server/actions/workflows/ci.yml/badge.svg)](https://github.com/ShaikTaha1/mcp-warehouse-tool-server/actions)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Protocol](https://img.shields.io/badge/Protocol-MCP%20JSON--RPC%202.0-0F766E?style=flat-square)
@@ -93,3 +96,8 @@ mcp-warehouse-tool-server/
 ## Author & License
 
 MIT License — **Taha Shaik** ([LinkedIn](https://www.linkedin.com/in/shaiktaha) · [GitHub](https://github.com/ShaikTaha1))
+
+## Production Hygiene (`v1.0.0`)
+
+- [`Dockerfile`](Dockerfile) · [`docs/ADR-001.md`](docs/ADR-001.md) · [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Python `3.11` / `3.12` / `3.13` GitHub Actions matrix CI
